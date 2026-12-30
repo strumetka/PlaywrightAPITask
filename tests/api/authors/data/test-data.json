@@ -1,0 +1,62 @@
+{
+  "existingId": 1,
+  "invalidId": "invalid",
+  "lookupCases": [
+    { "name": "zero ID", "id": 0 },
+    { "name": "nonexistent ID", "id": 999999999 }
+  ],
+  "createCases": [
+    {
+      "name": "standard author",
+      "data": {
+        "id": 1,
+        "idBook": 1,
+        "firstName": "Test",
+        "lastName": "Author"
+      }
+    },
+    {
+      "name": "another author and book",
+      "data": {
+        "id": 2,
+        "idBook": 2,
+        "firstName": "Alex",
+        "lastName": "Writer"
+      }
+    }
+  ],
+  "updateCases": [
+    {
+      "name": "update author name",
+      "id": 1,
+      "data": {
+        "id": 1,
+        "idBook": 1,
+        "firstName": "Updated",
+        "lastName": "Writer"
+      }
+    }
+  ],
+  "invalidCases": [
+    {
+      "name": "non-numeric book ID",
+      "errorField": "$.idBook",
+      "data": {
+        "id": 1,
+        "idBook": "invalid",
+        "firstName": "Test",
+        "lastName": "Author"
+      }
+    },
+    {
+      "name": "non-numeric author ID",
+      "errorField": "$.id",
+      "data": {
+        "id": "invalid",
+        "idBook": 1,
+        "firstName": "Test",
+        "lastName": "Author"
+      }
+    }
+  ]
+}

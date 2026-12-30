@@ -1,0 +1,72 @@
+{
+  "existingId": 1,
+  "invalidId": "invalid",
+  "lookupCases": [
+    { "name": "zero ID", "id": 0 },
+    { "name": "nonexistent ID", "id": 999999999 }
+  ],
+  "createCases": [
+    {
+      "name": "standard book",
+      "data": {
+        "id": 1,
+        "title": "API test book",
+        "description": "A book for API tests",
+        "pageCount": 123,
+        "excerpt": "A short excerpt",
+        "publishDate": "2024-01-01T00:00:00Z"
+      }
+    },
+    {
+      "name": "short book",
+      "data": {
+        "id": 2,
+        "title": "Short stories",
+        "description": "A collection of stories",
+        "pageCount": 1,
+        "excerpt": "Once upon a time",
+        "publishDate": "2020-06-15T00:00:00Z"
+      }
+    }
+  ],
+  "updateCases": [
+    {
+      "name": "update title and page count",
+      "id": 1,
+      "data": {
+        "id": 1,
+        "title": "Updated API test book",
+        "description": "An updated book",
+        "pageCount": 250,
+        "excerpt": "An updated excerpt",
+        "publishDate": "2024-01-01T00:00:00Z"
+      }
+    }
+  ],
+  "invalidCases": [
+    {
+      "name": "non-numeric page count",
+      "errorField": "$.pageCount",
+      "data": {
+        "id": 1,
+        "title": "API test book",
+        "description": "A book for API tests",
+        "pageCount": "invalid",
+        "excerpt": "A short excerpt",
+        "publishDate": "2024-01-01T00:00:00Z"
+      }
+    },
+    {
+      "name": "non-numeric book ID",
+      "errorField": "$.id",
+      "data": {
+        "id": "invalid",
+        "title": "API test book",
+        "description": "A book for API tests",
+        "pageCount": 123,
+        "excerpt": "A short excerpt",
+        "publishDate": "2024-01-01T00:00:00Z"
+      }
+    }
+  ]
+}
